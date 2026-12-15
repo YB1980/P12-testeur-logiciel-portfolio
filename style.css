@@ -125,3 +125,15 @@
 }
 
 /* footer */
+
+/* mode mobile */
+@media (max-width: 991.98px) {
+    .navbarScroll .navbar-collapse {
+        position: absolute;
+        top: 100%;
+        right: 0;
+        padding: 0.5rem 1rem;
+        background-color: #212529;
+        text-align: right;
+    }
+}
