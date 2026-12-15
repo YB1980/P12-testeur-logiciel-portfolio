@@ -17,24 +17,34 @@
     padding-bottom: 4rem;
 }
 
-/* display background dark color on navbar scroll */
+/* Navbar */
+.navbarScroll .navbar-brand,
+.navbarScroll .navbar-nav .nav-link {
+    color: #fff;
+}
+.navbarScroll .navbar-nav .nav-link:hover,
+.navbarScroll .navbar-nav .nav-link:focus {
+    color: #fff;
+    text-decoration: underline;
+}
+.navbarScroll {
+    background-color: rgba(33, 37, 41, 0.1);
+    transition: background-color 0.3s ease;
+}
 .navbarScroll.navbarDark {
-    background-color: #5b5b5b;
+    background-color: #212529;
 }
 
-/* hero background image with dark overlay for readable white text */
+/* Calque sombre sur l'image du hero */
 .bgimage {
     height: 100vh;
     max-height: 900px;
-    background: linear-gradient(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.55)), url("images/image1.jpg");
+    background:
+        linear-gradient(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.55)),
+        url("images/image1.jpg");
     background-size: cover;
     background-position: center;
     position: relative;
-}
-
-.navbar.navbar-dark .navbar-brand,
-.navbar.navbar-dark .navbar-nav .nav-link {
-    color: white;
 }
 
 /* text css above hero image*/
@@ -94,6 +104,15 @@
 #portfolio p {
     text-align: center;
 }
+.btn-success {
+    background-color: #146c43;
+    border-color: #146c43;
+}
+.btn-success:hover,
+.btn-success:focus {
+    background-color: #0f5132;
+    border-color: #0f5132;
+}
 
 /* contact */
 .contactColumn {
@@ -102,7 +121,7 @@
     align-items: center;
 }
 .contactColumn i {
-    color: #198754;
+    color: #146c43;
 }
 
 /* footer */
