@@ -20,30 +20,46 @@
 /* Navbar */
 .navbarScroll .navbar-brand,
 .navbarScroll .navbar-nav .nav-link {
-    color: #fff;
+    color: black;
 }
 .navbarScroll .navbar-nav .nav-link:hover,
 .navbarScroll .navbar-nav .nav-link:focus {
-    color: #fff;
+    color: black;
     text-decoration: underline;
 }
+
+/* Au départ : transparente */
 .navbarScroll {
-    background-color: rgba(33, 37, 41, 0.1);
+    background-color: transparent;
     transition: background-color 0.3s ease;
 }
-.navbarScroll.navbarDark {
-    background-color: #212529;
+
+/* Ligne du bas noir / or / noir, invisible au départ */
+.navbarScroll::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #000 0%, #c9a227 50%, #000 100%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
 }
 
-/* Calque sombre sur l'image du hero */
+/* Au scroll : fond blanc + ligne visible */
+.navbarScroll.navbarDark {
+    background-color: #fff;
+}
+.navbarScroll.navbarDark::after {
+    opacity: 1;
+}
+
+/* Hero : image claire, sans calque */
 .bgimage {
     height: 100vh;
     max-height: 900px;
-    background:
-        linear-gradient(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.55)),
-        url("images/image1.jpg");
-    background-size: cover;
-    background-position: center;
+    background: url("images/hero2.webp") center / cover no-repeat;
     position: relative;
 }
 
@@ -60,14 +76,15 @@
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
-    color: white;
+    color: black;
 }
 
 /* about */
 .imageAboutPage {
     width: 100%;
-}
-.imageAboutPage {
+    height: auto;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
     border-radius: 50%;
     box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
 }
@@ -75,7 +92,6 @@
 /* skills */
 .skillsText.card {
     height: 350px;
-    cursor: pointer;
 }
 .skillsText img {
     width: 100%;
@@ -85,19 +101,13 @@
 #skills p {
     text-align: center;
 }
-.skillsIcon {
-    font-size: 36px;
-    text-align: center;
-    width: 100%;
-}
+
 .card-title {
     text-align: center;
 }
-.card:hover .skillsIcon {
-    color: #008000;
-}
+
 .skillsText:hover {
-    border: 1px solid #008000;
+    border: 1px solid #c9a227;
 }
 
 /* portfolio */
@@ -105,13 +115,14 @@
     text-align: center;
 }
 .btn-success {
-    background-color: #146c43;
-    border-color: #146c43;
+    background-color: black;
+    border-color: black;
 }
 .btn-success:hover,
 .btn-success:focus {
-    background-color: #0f5132;
-    border-color: #0f5132;
+    background-color: #c9a227;
+    border-color: #c9a227;
+    color: black;
 }
 
 /* contact */
@@ -121,7 +132,7 @@
     align-items: center;
 }
 .contactColumn i {
-    color: #146c43;
+    color: #c9a227;
 }
 
 /* footer */
@@ -133,7 +144,8 @@
         top: 100%;
         right: 0;
         padding: 0.5rem 1rem;
-        background-color: #212529;
+        background-color: #fff;
         text-align: right;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
     }
 }
