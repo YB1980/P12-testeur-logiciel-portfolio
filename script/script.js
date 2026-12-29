@@ -11,14 +11,16 @@ function handleNavbarScroll() {
     };
 }
 
-// Function to handle navbar collapse on small devices after a click
+// Referme le menu mobile après un clic sur un lien
 function handleNavbarCollapse() {
-    const navLinks = document.querySelectorAll(".nav-item");
-    const menuToggle = document.getElementById("navbarSupportedContent");
+    const navLinks = document.querySelectorAll(".navbar-nav .nav-link");
+    const menu = document.getElementById("navbarSupportedContent");
 
     navLinks.forEach((link) => {
         link.addEventListener("click", () => {
-            new bootstrap.Collapse(menuToggle).toggle();
+            if (menu.classList.contains("show")) {
+                bootstrap.Collapse.getOrCreateInstance(menu, { toggle: false }).hide();
+            }
         });
     });
 }
@@ -59,6 +61,7 @@ function createSkillsFromJSON() {
             });
         });
 }
+
 // Function to dynamically create HTML elements from the JSON file
 function createPortfolioFromJSON() {
     const container = document.querySelector("#portfolio .container");
@@ -80,7 +83,9 @@ function createPortfolioFromJSON() {
                         <h3 class="card-title">${item.title}</h3>
                         <p class="card-text">${item.text}</p>
                         <div class="text-center">
-                            <a href="${item.link}" class="btn btn-success">Lien</a>
+                            <button type="button" class="btn btn-success"
+                                data-bs-toggle="modal" data-bs-target="#projectModal"
+                                data-index="${index}">En savoir plus</button>
                         </div>
                     </div>
                 </div>
@@ -96,7 +101,37 @@ function createPortfolioFromJSON() {
                     row.classList.add("row");
                 }
             });
+
+            // Une fois les cartes créées, on branche la modale
+            setupProjectModal(data);
         });
+}
+
+// Remplit la modale avec les données du projet cliqué
+function setupProjectModal(projects) {
+    const modal = document.getElementById("projectModal");
+    const title = document.getElementById("projectModalTitle");
+    const description = document.getElementById("projectModalDescription");
+    const github = document.getElementById("projectModalGithub");
+    const site = document.getElementById("projectModalSite");
+
+    modal.addEventListener("show.bs.modal", (event) => {
+        const project = projects[event.relatedTarget.dataset.index];
+
+        title.textContent = project.title;
+        description.textContent = project.description;
+
+        // Masque le bouton si le lien n'existe pas encore
+        [[github, project.github], [site, project.site]].forEach(([el, url]) => {
+            if (url) {
+                el.href = url;
+                el.classList.remove("d-none");
+            } else {
+                el.removeAttribute("href");
+                el.classList.add("d-none");
+            }
+        });
+    });
 }
 
 // Call the functions to execute the code

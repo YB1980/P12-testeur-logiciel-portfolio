@@ -136,6 +136,14 @@
 }
 
 /* footer */
+.fa-4x {
+    font-size: 3em;
+}
+
+.fa-phone {
+    font-size: 40px;
+    padding-bottom: 8px;
+}
 
 /* mode mobile */
 @media (max-width: 991.98px) {
