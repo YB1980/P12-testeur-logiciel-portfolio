@@ -4,15 +4,15 @@
         "title": "Booki",
         "text": "Créez la page d'accueil d'une agence de voyage avec HTML & CSS",
         "description": "Intégration complète de la page d'accueil de l'agence Booki en HTML5 et CSS3 à partir d'une maquette : mise en place de l'environnement, découpage de la maquette, création du header, du formulaire de recherche, des filtres, des cartes d'hébergements et d'activités, ainsi que du footer. Ce projet m'a permis de maîtriser la mise en page responsive et le contrôle de la qualité du code.",
-        "github": "",
-        "site": ""
+        "github": "https://github.com/YB1980/Projet_3.git",
+        "site": "https://yb1980.github.io/Projet_3/"
     },
     {
         "image": "image2.png",
         "title": "EcoBlissBath",
         "text": "Automatisez des tests pour une boutique en ligne avec Cypress",
         "description": "Automatisation des tests d'une boutique en ligne en JavaScript avec Cypress : tests d'API, smoke tests, vérification d'une faille XSS sur les commentaires, scénarios fonctionnels, bilan de campagne et documentation README. Compétences acquises : stratégie de test, automatisation E2E/API et reporting qualité.",
-        "github": "",
+        "github": "https://github.com/YB1980/Eco-Bliss-Bath-V2-main/tree/74557f9e03f087b31edcfe7d098e4fdc8acdd125/cypress",
         "site": ""
     },
     {
@@ -20,7 +20,7 @@
         "title": "Kasa",
         "text": "Créez une application web de location immobilière avec React",
         "description": "Développement d'une application web de location immobilière avec React et React Router : création des pages (accueil, à propos, logement, erreur 404), carrousel interactif et gestion des erreurs d'ID. Compétences acquises : architecture par composants, routage, gestion d'état et contrôle qualité de l'application.",
-        "github": "",
+        "github": "https://github.com/YB1980/KASA.git",
         "site": ""
     }
 ]
