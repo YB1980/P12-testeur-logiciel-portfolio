@@ -118,11 +118,25 @@
     background-color: black;
     border-color: black;
 }
-.btn-success:hover,
-.btn-success:focus {
+.btn-success:hover {
     background-color: #c9a227;
     border-color: #c9a227;
     color: black;
+}
+
+/* Focus au clavier seulement (pas après un clic ou une fermeture de modale) */
+.btn-success:focus {
+    background-color: black;
+    border-color: black;
+    color: #fff;
+    box-shadow: none;
+}
+.btn-success:focus-visible {
+    background-color: #c9a227;
+    border-color: #c9a227;
+    color: black;
+    outline: 2px solid #000;
+    outline-offset: 2px;
 }
 
 /* contact */
