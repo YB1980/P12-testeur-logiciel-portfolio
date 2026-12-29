@@ -3,23 +3,23 @@
         "image": "image1.png",
         "title": "Booki",
         "text": "Créez la page d'accueil d'une agence de voyage avec HTML & CSS",
-        "description": "Projet OpenClassrooms : intégration de la page d'accueil d'une agence de voyage à partir d'une maquette, en HTML et CSS. À compléter : contexte, objectifs, technologies utilisées, difficultés rencontrées.",
+        "description": "Intégration complète de la page d'accueil de l'agence Booki en HTML5 et CSS3 à partir d'une maquette : mise en place de l'environnement, découpage de la maquette, création du header, du formulaire de recherche, des filtres, des cartes d'hébergements et d'activités, ainsi que du footer. Ce projet m'a permis de maîtriser la mise en page responsive et le contrôle de la qualité du code.",
         "github": "",
         "site": ""
     },
     {
         "image": "image2.png",
         "title": "EcoBlissBath",
-        "text": "Lorem Ipsum is simply dummy text of the printing and typesetting industry.",
-        "description": "À compléter : contexte, objectifs, technologies utilisées, difficultés rencontrées.",
+        "text": "Automatisez des tests pour une boutique en ligne avec Cypress",
+        "description": "Automatisation des tests d'une boutique en ligne en JavaScript avec Cypress : tests d'API, smoke tests, vérification d'une faille XSS sur les commentaires, scénarios fonctionnels, bilan de campagne et documentation README. Compétences acquises : stratégie de test, automatisation E2E/API et reporting qualité.",
         "github": "",
         "site": ""
     },
     {
         "image": "image3.png",
         "title": "Kasa",
-        "text": "Lorem Ipsum is simply dummy text of the printing and typesetting industry.",
-        "description": "À compléter : contexte, objectifs, technologies utilisées, difficultés rencontrées.",
+        "text": "Créez une application web de location immobilière avec React",
+        "description": "Développement d'une application web de location immobilière avec React et React Router : création des pages (accueil, à propos, logement, erreur 404), carrousel interactif et gestion des erreurs d'ID. Compétences acquises : architecture par composants, routage, gestion d'état et contrôle qualité de l'application.",
         "github": "",
         "site": ""
     }
