@@ -124,6 +124,13 @@
     color: black;
 }
 
+.portfolioContent .card-img-top {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 25 / 10;
+    object-fit: cover;
+}
+
 /* Focus au clavier seulement (pas après un clic ou une fermeture de modale) */
 .btn-success:focus {
     background-color: black;

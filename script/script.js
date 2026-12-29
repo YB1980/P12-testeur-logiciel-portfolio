@@ -78,7 +78,13 @@ function createPortfolioFromJSON() {
                 card.classList.add("col-lg-4", "mt-4");
                 card.innerHTML = `
                     <div class="card portfolioContent">
-                    <img class="card-img-top" src="images/${item.image}" alt="Aperçu du projet ${item.title}" style="width:100%">
+                    <img class="card-img-top"
+                        src="images/${item.image}"
+                        alt="Aperçu du projet ${item.title}"
+                        width="${item.width}"
+                        height="${item.height}"
+                        loading="lazy"
+                        decoding="async">
                     <div class="card-body">
                         <h3 class="card-title">${item.title}</h3>
                         <p class="card-text">${item.text}</p>
@@ -131,6 +137,14 @@ function setupProjectModal(projects) {
                 el.classList.add("d-none");
             }
         });
+    });
+
+    // Libère le focus avant que Bootstrap ne pose aria-hidden="true"
+    modal.addEventListener("hide.bs.modal", () => {
+        const active = document.activeElement;
+        if (active && modal.contains(active)) {
+            active.blur();
+        }
     });
 }
 
