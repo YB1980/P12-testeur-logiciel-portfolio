@@ -1,14 +1,12 @@
-// Function to add the "navbarDark" class to the navbar on scroll
+// Ajoute la classe "navbarDark" à la navbar dès 100 px de scroll.
+// L'état est aussi calculé au chargement (rechargement au milieu de la page).
 function handleNavbarScroll() {
     const header = document.querySelector(".navbar");
-    window.onscroll = function () {
-        const top = window.scrollY;
-        if (top >= 100) {
-            header.classList.add("navbarDark");
-        } else {
-            header.classList.remove("navbarDark");
-        }
+    const update = () => {
+        header.classList.toggle("navbarDark", window.scrollY >= 100);
     };
+    window.addEventListener("scroll", update, { passive: true });
+    update();
 }
 
 // Referme le menu mobile après un clic sur un lien
@@ -25,15 +23,33 @@ function handleNavbarCollapse() {
     });
 }
 
+// Charge un fichier JSON et lève une erreur si la réponse n'est pas valide
+function loadJSON(url) {
+    return fetch(url).then((response) => {
+        if (!response.ok) {
+            throw new Error(`${url} : erreur ${response.status}`);
+        }
+        return response.json();
+    });
+}
+
+// Affiche un message dans la section si le contenu ne peut pas être chargé
+function showLoadError(container, error) {
+    console.error(error);
+    const message = document.createElement("p");
+    message.classList.add("text-center", "mt-4");
+    message.setAttribute("role", "alert");
+    message.textContent = "Ce contenu est momentanément indisponible.";
+    container.appendChild(message);
+}
+
 // Function to dynamically create HTML elements from the JSON file
 function createSkillsFromJSON() {
     const container = document.querySelector("#skills .container");
     let row = document.createElement("div");
     row.classList.add("row");
 
-    // Load the JSON file
-    fetch("data/skills.json")
-        .then((response) => response.json())
+    loadJSON("data/skills.json")
         .then((data) => {
             // Iterate through the JSON data and create HTML elements
             data.forEach((item, index) => {
@@ -42,7 +58,7 @@ function createSkillsFromJSON() {
                 card.innerHTML = `
                     <div class="card skillsText">
                         <div class="card-body">
-                            <img src="./images/${item.image}" alt="Illustration ${item.title}" />
+                            <img src="images/${item.image}" alt="Illustration ${item.title}" />
                             <h3 class="card-title mt-3">${item.title}</h3>
                             <p class="card-text mt-3">${item.text}</p>
                         </div>
@@ -59,7 +75,8 @@ function createSkillsFromJSON() {
                     row.classList.add("row");
                 }
             });
-        });
+        })
+        .catch((error) => showLoadError(container, error));
 }
 
 // Function to dynamically create HTML elements from the JSON file
@@ -68,9 +85,7 @@ function createPortfolioFromJSON() {
     let row = document.createElement("div");
     row.classList.add("row");
 
-    // Load the JSON file
-    fetch("data/portfolio.json")
-        .then((response) => response.json())
+    loadJSON("data/portfolio.json")
         .then((data) => {
             // Iterate through the JSON data and create HTML elements
             data.forEach((item, index) => {
@@ -110,7 +125,8 @@ function createPortfolioFromJSON() {
 
             // Une fois les cartes créées, on branche la modale
             setupProjectModal(data);
-        });
+        })
+        .catch((error) => showLoadError(container, error));
 }
 
 // Remplit la modale avec les données du projet cliqué

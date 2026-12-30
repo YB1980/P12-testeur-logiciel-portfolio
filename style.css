@@ -18,7 +18,6 @@
 }
 
 /* Navbar */
-.navbarScroll .navbar-brand,
 .navbarScroll .navbar-nav .nav-link {
     color: black;
 }
@@ -65,10 +64,10 @@
 
 /* text css above hero image*/
 .hero_title {
-    font-size: 4.5rem;
+    font-size: clamp(2.5rem, 8vw, 4.5rem);
 }
 .hero_desc {
-    font-size: 2rem;
+    font-size: clamp(1.1rem, 3.5vw, 2rem);
 }
 .hero-text {
     text-align: center;
@@ -91,7 +90,7 @@
 
 /* skills */
 .skillsText.card {
-    height: 350px;
+    min-height: 350px;
 }
 .skillsText img {
     width: 100%;
@@ -114,15 +113,6 @@
 #portfolio p {
     text-align: center;
 }
-.btn-success {
-    background-color: black;
-    border-color: black;
-}
-.btn-success:hover {
-    background-color: #c9a227;
-    border-color: #c9a227;
-    color: black;
-}
 
 .portfolioContent .card-img-top {
     width: 100%;
@@ -131,17 +121,25 @@
     object-fit: cover;
 }
 
-/* Focus au clavier seulement (pas après un clic ou une fermeture de modale) */
+/* boutons (cartes et modale) : l'ordre des règles compte
+   base -> focus (noir) -> hover / focus clavier (doré) */
+.btn-success {
+    background-color: black;
+    border-color: black;
+}
 .btn-success:focus {
     background-color: black;
     border-color: black;
     color: #fff;
     box-shadow: none;
 }
+.btn-success:hover,
 .btn-success:focus-visible {
     background-color: #c9a227;
     border-color: #c9a227;
     color: black;
+}
+.btn-success:focus-visible {
     outline: 2px solid #000;
     outline-offset: 2px;
 }
@@ -155,21 +153,21 @@
 .contactColumn i {
     color: #c9a227;
 }
-
 .contactColumn a {
     color: inherit;
     text-decoration: none;
 }
+/* doré foncé : lisible sur fond blanc (environ 6:1) */
 .contactColumn a:hover,
 .contactColumn a:focus-visible {
-    color: #c9a227;
+    color: #7a5c00;
+    text-decoration: underline;
 }
 
-/* footer */
+/* tailles des icônes de contact */
 .fa-4x {
     font-size: 3em;
 }
-
 .fa-phone {
     font-size: 40px;
     padding-bottom: 8px;
@@ -180,10 +178,23 @@
     .navbarScroll .navbar-collapse {
         position: absolute;
         top: 100%;
+        left: 0;
         right: 0;
         padding: 0.5rem 1rem;
         background-color: #fff;
-        text-align: right;
         box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+    }
+    .navbarScroll .navbar-nav {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    .navbarScroll .navbar-nav .nav-link {
+        padding: 0.5rem 0.75rem;
+    }
+    .imageAboutPage {
+        display: block;
+        max-width: 220px;
+        margin: 0 auto 1.5rem;
     }
 }
