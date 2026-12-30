@@ -198,3 +198,18 @@
         margin: 0 auto 1.5rem;
     }
 }
+
+@media (min-width: 768px) and (max-width: 991.98px) {
+    .bgimage {
+        background-image: url("images/hero2-tablet.webp");
+        height: auto;
+        max-height: none;
+        aspect-ratio: 1920 / 1081;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .bgimage {
+        background-image: url("images/hero2-mobile.webp");
+    }
+}
